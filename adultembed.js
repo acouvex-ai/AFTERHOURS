@@ -3,14 +3,25 @@
 //   GET  /api/database/browse/?search=&page=     -> { count, results:[{id,title,performers,studio,tags,...}] }
 //   POST /api/videos/{id}/get-embed/             -> embeddable player URL/markup
 // AdultEmbed states the API is open (CORS, no key required). A key is optional and
-// only adds per-site usage stats, so none is sent here: how a key is attached is not
-// shown on the public homepage. Add it in `headers()` once confirmed in /api/docs/.
+// only adds per-site usage stats. How it is attached is NOT shown on the public homepage, so it is
+// driven by config.js (keyMode/keyName) and sent only once those match AdultEmbed's docs.
+
+import { AE_CONFIG as C } from "./config.js";
 
 export const AE_BASE = "https://adultembed.com";
 
 const TIMEOUT_MS = 12000;
 
+// Attach the optional key exactly as configured in config.js (never guessed).
+function withKey(url, opts) {
+  if (!C.apiKey || !C.keyName) return [url, opts];
+  if (C.keyMode === "query") { const u = new URL(url); u.searchParams.set(C.keyName, C.apiKey); return [u.toString(), opts]; }
+  if (C.keyMode === "header") return [url, { ...opts, headers: { ...(opts.headers || {}), [C.keyName]: C.apiKey } }];
+  return [url, opts];
+}
+
 async function http(url, opts = {}) {
+  [url, opts] = withKey(url, opts);
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {

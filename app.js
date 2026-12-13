@@ -1,5 +1,6 @@
 /* AFTERHOURS — frontend. AdultEmbed is an open, CORS-enabled API (no secret needed), called from adultembed.js. Any private provider key must stay server-side (see provider-adapter.mjs). */
 import {browse,getEmbedSrc,testConnection} from "./adultembed.js";
+import {AE_CONFIG} from "./config.js";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 /* ---------- Clearly labelled DEVELOPMENT DEMO catalogue ----------
@@ -43,7 +44,8 @@ const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setT
 const deduped=list=>{const seen=new Set(),dur=new Map();return list.filter(v=>{if(v.unavailable)return true;const k=v.duplicateOf||v.id;const dk=(v.category||"")+"|"+(v.duration||"")+"|"+v.title.replace(/\s*\(Demo\)$/,"").replace(/\s*—.*$/,"");if(seen.has(k))return false;seen.add(k);return true})};
 db.liveCache=db.liveCache||{};
 let LIVE=[]; const liveState={key:null,loading:false,error:null,count:0,pageSize:0};
-const liveOn=()=>{const p=db.providers[0];return !!(p.enabled&&p.embedOk&&p.status==="connected")};
+if(AE_CONFIG.enabled)Object.assign(db.providers[0],{enabled:true,embedOk:true,status:"connected"});
+const liveOn=()=>{if(AE_CONFIG.enabled)return true;const p=db.providers[0];return !!(p.enabled&&p.embedOk&&p.status==="connected")};
 const findVideo=id=>DEMO.find(x=>x.id===id)||LIVE.find(x=>x.id===id)||db.liveCache[id]||null;
 const thumbCss=v=>/^https:\/\//.test(v.thumb||"")?`url('${encodeURI(v.thumb).replace(/'/g,"%27")}') center/cover no-repeat,`:"";
 const visibleVideos=()=>liveOn()?LIVE:deduped(DEMO.filter(v=>CATEGORIES.find(c=>c.name===v.category)?.enabled!==false));
@@ -199,7 +201,7 @@ function adminBody(t){
  <table><tr><th>Title</th><th>Category</th><th>Source</th><th>Status</th><th>Action</th></tr>${DEMO.map(v=>`<tr><td>${esc(v.title)}</td><td>${esc(v.category)}</td><td>${esc(v.provider)}</td><td><span class="pill ${v.unavailable?"bad":"ok"}">${v.unavailable?"unavailable":v.duplicateOf?"duplicate":"active"}</span></td><td><button class="btn small outline" data-hide="${v.id}">Hide</button></td></tr>`).join("")}</table></div>`;
  if(t==="providers")return `<div class="panel"><h3>API providers</h3><table><tr><th>Provider</th><th>Status</th><th>Enabled</th><th>Key</th><th></th></tr><tr><td>AdultEmbed</td><td><span class="pill ${p.status==="connected"?"ok":"warn"}">${esc(p.status)}</span></td><td>${p.enabled?"Yes":"No"}</td><td>${p.keyMasked?esc(p.keyMasked):"— not saved —"}</td><td><button class="btn small gold" data-atab="provider-settings">Open settings</button></td></tr></table><p class="tiny muted">Adapter architecture: provider-adapter.mjs — one common video schema, provider-specific fields kept separate, no invented endpoints.</p></div>`;
  if(t==="provider-settings")return `<div class="panel"><div class="eyebrow">OWNER SETUP</div><h2 style="font-family:Georgia,serif;margin:.3rem 0">VIDEO PROVIDER SETTINGS</h2>
- <div class="notice"><b>AdultEmbed is an open API</b> (CORS enabled, no key required, no rate limits per adultembed.com). Tick the embedding checkbox, press <b>Test connection</b>, then tick <b>Enable</b> and save. An API key is optional and only adds per-site usage stats; it is masked locally and is <b>not</b> sent anywhere by this build. Never put a <i>private</i> provider key in frontend code.</div>
+ <div class="notice"><b>Site-wide settings live in <code>config.js</code></b> (set <code>enabled</code>, and optionally <code>apiKey</code> + <code>keyMode</code>/<code>keyName</code>) — this admin screen only affects <i>this browser</i>. AdultEmbed is an open API: no key is required, and a key only adds usage stats. Everything in <code>config.js</code> is public, so never put a private key there.</div>
  <dl class="kv"><dt>Provider</dt><dd>AdultEmbed</dd><dt>Connection status</dt><dd><span class="pill ${p.status==="connected"?"ok":"warn"}">${esc(p.status)}</span></dd><dt>Saved key</dt><dd>${p.keyMasked?esc(p.keyMasked)+" (masked)":"No key saved yet"}</dd><dt>Last test</dt><dd>${esc(p.lastTest||"Never tested")}</dd><dt>Last error</dt><dd>${esc(p.lastError||"—")}</dd><dt>Request usage</dt><dd>${esc(p.usage)}</dd></dl>
  <form id="providerForm"><label>Select provider<select name="provider"><option>AdultEmbed</option></select></label>
  <label>API key<input name="key" type="password" autocomplete="off" placeholder="Optional — AdultEmbed works without a key (key only adds usage stats)"></label>

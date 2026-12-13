@@ -1,12 +1,13 @@
 /* AFTERHOURS service worker — offline app shell.
    Bump CACHE_VERSION when app.js / styles.css / index.html change. */
-const CACHE_VERSION = "afterhours-v2";
+const CACHE_VERSION = "afterhours-v3";
 const CORE = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./adultembed.js",
+  "./config.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
