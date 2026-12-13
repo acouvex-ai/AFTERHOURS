@@ -7,8 +7,9 @@ accounts, favourites, history, reporting, admin dashboard — and a proper
 > ⚠️ **Development build — read this first.** No video provider is connected
 > yet, so the catalogue shows clearly-labelled **DEMO DATA** (placeholder
 > titles/gradient artwork, no real third-party video). Nothing pretends a
-> provider is live. Connect AdultEmbed when the owner supplies the API key +
-> official documentation — see [DEPLOYMENT.md](DEPLOYMENT.md). Provider keys
+> provider is live. Connect AdultEmbed in Admin → Video Provider Settings (tick the
+> embedding checkbox → Test connection → Enable). AdultEmbed's API is open, so no key is
+> required; see [DEPLOYMENT.md](DEPLOYMENT.md). Provider keys
 > are **server-side only** (`provider-adapter.mjs`), never in frontend code.
 
 ## Run it
@@ -51,6 +52,7 @@ Deep links: `?route=browse` · `?route=categories` · `?route=favourites`
 | `manifest.webmanifest` | PWA manifest (name, icons, shortcuts, theme) |
 | `sw.js` | Service worker — offline app shell, cache-first assets |
 | `icons/` | 192/512 (+ maskable) PNG icons, apple-touch, favicon |
+| `adultembed.js` | Browser client for the open AdultEmbed API (browse + get-embed) |
 | `provider-adapter.mjs` | Server-side AdultEmbed adapter (wire real docs here) |
 | `schema.sql` | PostgreSQL schema for production |
 | `DEPLOYMENT.md` | Go-live steps, secrets, testing checklist |

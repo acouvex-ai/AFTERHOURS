@@ -5,7 +5,10 @@ A complete, runnable foundation: premium dark storefront, 18+ entry gate, browse
 
 **Honest status:** AdultEmbed is **not connected**. There is no API key or official documentation in the workspace, and endpoints are never invented. The catalogue therefore shows clearly-labelled **DEMO DATA** (placeholder titles/gradient art, no real third-party video). The same UI renders real permitted results once the adapter below is wired.
 
-## Connect AdultEmbed (owner step, ~15 min once docs arrive)
+## Connect AdultEmbed (static build — no backend needed)
+AdultEmbed's public API is open + CORS-enabled, so `adultembed.js` calls it straight from the browser. In the app: Admin → Video Provider Settings → tick the embedding-permission box → **Test connection** → tick **Enable** → Save. A key is optional (usage stats only) and is not sent by this build. Confirm the AdultEmbed terms (adultembed.com/terms) allow your use, and test playback on the live HTTPS origin since players are domain-bound.
+
+## Connect a private provider later (server-side route, original plan)
 1. Owner supplies: API key + official AdultEmbed documentation (auth scheme, search/metadata endpoints, embed terms, attribution rules, rate limits, usage reporting).
 2. Confirm in writing that embedding on a commercial website is permitted. If not, listings show "unavailable" — never bypass.
 3. On the server (never in frontend code): set `ADULTEMBED_API_KEY`, `ADULTEMBED_BASE_URL`, `ADULTEMBED_ENABLED=1` via your host's secret manager.
