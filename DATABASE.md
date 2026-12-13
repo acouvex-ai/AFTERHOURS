@@ -1,0 +1,2 @@
+# Database (PostgreSQL — schema.sql)
+Entities: roles, users, user_sessions, video_providers (encrypted key + masked last4 only), video_listings (common catalogue, UNIQUE(provider_id, provider_video_id) prevents duplicates), categories, tags + join tables, favourites, viewing_history, reports, moderation_actions, audit_logs. Provider-specific payloads live in `raw_source JSONB`, separate from common fields. Backups: scheduled encrypted dumps + restore drill before launch.

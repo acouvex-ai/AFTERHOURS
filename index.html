@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AFTERHOURS — Discover. Enter. Watch.</title><meta name="description" content="AFTERHOURS is a free, adult-only video discovery destination. Browse permitted embedded content and watch inside the platform."><meta name="rating" content="adult">
+<!-- PWA / Android -->
+<meta name="theme-color" content="#080809">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AFTERHOURS">
+<meta name="application-name" content="AFTERHOURS">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23c9a86a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css"></head><body>
+<!-- AGE GATE -->
+<div id="ageGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateH">
+ <div class="gate-card">
+  <div class="brand-mark">A</div>
+  <div class="eyebrow">18+ &nbsp;·&nbsp; ADULTS ONLY</div>
+  <h1 id="gateH">AFTERHOURS</h1>
+  <p class="tagline">Discover. Enter. Watch.</p>
+  <p class="gate-copy">This website contains adult material intended only for adults. By entering you confirm that you are of legal age in your country, province and locality, that adult content is lawful where you live, and that you wish to view it. If you are under 18 — or the age of majority where you live — do not enter.</p>
+  <label class="check-row"><input type="checkbox" id="ageCheck1"> I am 18 or older (or the age of majority where I live)</label>
+  <label class="check-row"><input type="checkbox" id="ageCheck2"> I understand this site carries adult content and I consent to viewing it</label>
+  <label class="check-row"><input type="checkbox" id="ageCheck3"> I agree to keep this material private and will not expose minors to it</label>
+  <div class="dob-row"><label>Date of birth <input type="date" id="dob"></label><span id="dobMsg" class="muted"></span></div>
+  <p class="tiny muted">Age assurance note: this entry gate is an interim deterrent. Before production launch, connect a privacy-preserving age-verification provider (see Admin → Security / provider settings) in any jurisdiction that requires stronger verification. Do not rely on this gate alone where the law requires accredited verification.</p>
+  <div class="gate-actions"><button id="enterBtn" class="btn gold" disabled>Enter AFTERHOURS</button><a class="btn ghost" href="https://www.google.com" rel="nofollow">Exit</a></div>
+  <p class="tiny muted">By entering you also accept our Terms, Privacy Policy and Content &amp; Consent Policy. 2257-style record-keeping, takedown and consent-removal procedures are linked in the footer once verified content is syndicated.</p>
+ </div>
+</div>
+
+<header id="topbar">
+ <a class="logo" href="#" data-nav="home"><span class="logo-mark">A</span><span>AFTER<b>HOURS</b></span></a>
+ <nav class="main-nav" aria-label="Primary">
+  <button data-nav="home" class="navlink active">Home</button>
+  <button data-nav="browse" class="navlink">Browse</button>
+  <button data-nav="categories" class="navlink">Categories</button>
+  <button data-nav="favourites" class="navlink">Favourites</button>
+  <button data-nav="history" class="navlink">History</button>
+ </nav>
+ <div class="top-actions">
+  <div class="search-wrap"><input id="topSearch" type="search" placeholder="Search titles, tags, categories…" aria-label="Search videos"></div>
+  <button id="authBtn" class="btn small outline">Sign in</button>
+  <button id="adminBtn" class="btn small gold" hidden>Admin</button>
+  <button id="menuBtn" class="icon-btn" aria-label="Menu">☰</button>
+ </div>
+</header>
+<div id="mobileNav" hidden>
+ <button data-nav="home">Home</button><button data-nav="browse">Browse</button><button data-nav="categories">Categories</button><button data-nav="favourites">Favourites</button><button data-nav="history">History</button><button data-nav="account">My account</button><button data-nav="admin">Admin dashboard</button>
+</div>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>
+ <div class="foot-grid">
+  <div><div class="logo"><span class="logo-mark">A</span><span>AFTER<b>HOURS</b></span></div><p class="muted">Free, adult-only video discovery. Permitted embedded content plays inside AFTERHOURS — no tokens, no paid minutes, no purchases to watch.</p><p class="tiny muted">Initial market: South Africa. International access subject to legal clearance in each jurisdiction.</p></div>
+  <div><h4>Discover</h4><button data-nav="browse">Browse all</button><button data-nav="categories">Categories</button><button data-nav="home">Featured</button></div>
+  <div><h4>Account</h4><button data-nav="account">Sign in / register</button><button data-nav="favourites">Favourites</button><button data-nav="history">Viewing history</button></div>
+  <div><h4>Trust &amp; safety</h4><button data-foot="terms">Terms</button><button data-foot="privacy">Privacy</button><button data-foot="content">Content, consent &amp; takedown</button><button data-foot="report">Report content</button></div>
+ </div>
+ <div class="foot-bottom"><span>© AFTERHOURS. Adults only (18+). All listings show provider attribution where required. Demo catalogue is clearly labelled and contains no real third-party video.</span><span id="providerStatusFoot">Provider: not connected</span></div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal" hidden><div class="modal-card">
+ <button class="close" data-close="authModal" aria-label="Close">×</button>
+ <div class="tabs"><button id="tabLogin" class="tab active">Sign in</button><button id="tabReg" class="tab">Create account</button></div>
+ <form id="loginForm"><label>Email<input name="email" type="email" required placeholder="you@example.co.za"></label><label>Password<input name="password" type="password" required minlength="8" placeholder="Minimum 8 characters"></label><button class="btn gold full">Sign in</button><button type="button" class="link-btn" id="forgotBtn">Forgot password?</button></form>
+ <form id="regForm" hidden><label>Display name<input name="name" required placeholder="Your name"></label><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required minlength="10" placeholder="10+ characters recommended"></label><label>Date of birth<input name="dob" type="date" required></label><label class="check-row"><input type="checkbox" name="adult" required> I confirm I am 18+ and agree to the Terms &amp; Privacy Policy</label><button class="btn gold full">Create free account</button></form>
+ <p id="authMsg" class="msg"></p>
+ <p class="tiny muted">Demo accounts: <b>member@afterhours.demo / DemoPass18!</b> &nbsp;·&nbsp; Admin: <b>owner@afterhours.demo / OwnerPass18!</b> <br>Passwords are hashed in production (argon2id/bcrypt) and never stored in plaintext — see  and docs/.</p>
+</div></div>
+
+<!-- REPORT MODAL -->
+<div id="reportModal" class="modal" hidden><div class="modal-card">
+ <button class="close" data-close="reportModal">×</button><h2>Report content</h2>
+ <p class="muted">Reports go to moderation. For copyright or consent removal, use the takedown procedure in Content, consent &amp; takedown — urgent consent/minor-safety reports are escalated immediately.</p>
+ <form id="reportForm"><input type="hidden" name="videoId"><label>Video title<input name="title" readonly></label><label>Reason<select name="reason"><option>Unavailable / broken embed</option><option>Copyright concern</option><option>Consent concern</option><option>Age / minor safety concern</option><option>Non-consensual or exploitation concern</option><option>Misleading title or thumbnail</option><option>Other</option></select></label><label>Details<textarea name="details" rows="4" placeholder="What should moderators know? Include timestamps if relevant."></textarea></label><label>Your email (for follow-up)<input name="email" type="email" placeholder="Optional"></label><button class="btn gold full">Submit report</button></form>
+ <p id="reportMsg" class="msg"></p>
+</div></div>
+
+<!-- Android-style bottom navigation (shown on small screens) -->
+<nav id="bottomNav" aria-label="Bottom navigation">
+ <button data-nav="home" class="bnav-item"><span class="bnav-ic">⌂</span><span>Home</span></button>
+ <button data-nav="browse" class="bnav-item"><span class="bnav-ic">▦</span><span>Browse</span></button>
+ <button data-nav="categories" class="bnav-item"><span class="bnav-ic">☰</span><span>Categories</span></button>
+ <button data-nav="favourites" class="bnav-item"><span class="bnav-ic">♡</span><span>Saved</span></button>
+ <button data-nav="account" class="bnav-item"><span class="bnav-ic">◉</span><span>Account</span></button>
+</nav>
+<div id="installBar" hidden><span>Install AFTERHOURS on this device</span><button id="installBtn" class="btn small gold">Install</button><button id="installDismiss" class="icon-btn" aria-label="Dismiss">×</button></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body></html>

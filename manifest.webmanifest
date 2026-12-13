@@ -1,0 +1,24 @@
+{
+  "name": "AFTERHOURS — Discover. Enter. Watch.",
+  "short_name": "AFTERHOURS",
+  "description": "Free, adult-only (18+) video discovery. Browse permitted embedded videos and watch inside AFTERHOURS.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080809",
+  "theme_color": "#080809",
+  "categories": ["entertainment"],
+  "lang": "en-ZA",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Browse videos", "short_name": "Browse", "url": "./?route=browse", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Categories", "short_name": "Categories", "url": "./?route=categories", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Favourites", "short_name": "Favourites", "url": "./?route=favourites", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
